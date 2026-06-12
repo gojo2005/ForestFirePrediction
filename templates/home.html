@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Fire Prediction</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#1e3c72,#2a5298);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .container{
+            width:500px;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            text-align:center;
+            color:#1e3c72;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:8px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:15px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#2a5298;
+            box-shadow:0px 0px 5px rgba(42,82,152,0.5);
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            border:none;
+            border-radius:8px;
+            background:#2a5298;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1e3c72;
+        }
+
+        .result{
+            margin-top:20px;
+            text-align:center;
+            padding:15px;
+            border-radius:10px;
+            background:#f5f7fa;
+            font-size:18px;
+        }
+
+        .danger{
+            margin-top:10px;
+            font-size:20px;
+            font-weight:bold;
+            color:#d62828;
+        }
+
+        .danger-scale{
+            margin-top:25px;
+        }
+
+        .danger-scale h3{
+            text-align:center;
+            margin-bottom:10px;
+            color:#1e3c72;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#2a5298;
+            color:white;
+        }
+
+        tr:nth-child(even){
+            background:#f2f2f2;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔥 Forest Fire Weather Index Prediction</h1>
+
+    <form action="{{ url_for('predict_datapoint') }}" method="post">
+
+        <input type="text" name="Temperature" placeholder="Temperature" required>
+
+        <input type="text" name="RH" placeholder="Relative Humidity (RH)" required>
+
+        <input type="text" name="Ws" placeholder="Wind Speed (Ws)" required>
+
+        <input type="text" name="Rain" placeholder="Rain" required>
+
+        <input type="text" name="FFMC" placeholder="FFMC" required>
+
+        <input type="text" name="DMC" placeholder="DMC" required>
+
+        <input type="text" name="ISI" placeholder="ISI" required>
+
+        <input type="text" name="Classes" placeholder="Classes" required>
+
+        <input type="text" name="Region" placeholder="Region" required>
+
+        <button type="submit">
+            Predict Fire Risk
+        </button>
+
+    </form>
+
+    {% if results %}
+    <div class="result">
+
+        <h3>Predicted FWI</h3>
+
+        <p>{{ results }}</p>
+
+        <div class="danger">
+            Fire Danger Level: {{ danger }}
+        </div>
+
+    </div>
+    {% endif %}
+
+    <div class="danger-scale">
+
+        <h3>🔥 Fire Danger Scale</h3>
+
+        <table>
+
+            <tr>
+                <th>FWI Value</th>
+                <th>Fire Danger</th>
+            </tr>
+
+            <tr>
+                <td>0 - 5</td>
+                <td>Very Low</td>
+            </tr>
+
+            <tr>
+                <td>5 - 15</td>
+                <td>Low</td>
+            </tr>
+
+            <tr>
+                <td>15 - 30</td>
+                <td>Moderate</td>
+            </tr>
+
+            <tr>
+                <td>30 - 45</td>
+                <td>High</td>
+            </tr>
+
+            <tr>
+                <td>45+</td>
+                <td>Extreme</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

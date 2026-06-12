@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Fire Prediction System</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#1e3c72,#2a5298);
+            color:white;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+        }
+
+        .container{
+            width:80%;
+            max-width:800px;
+        }
+
+        h1{
+            font-size:3rem;
+            margin-bottom:20px;
+        }
+
+        p{
+            font-size:1.2rem;
+            line-height:1.8;
+            margin-bottom:30px;
+        }
+
+        a{
+            text-decoration:none;
+            background:white;
+            color:#1e3c72;
+            padding:12px 25px;
+            border-radius:8px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        a:hover{
+            background:#f0f0f0;
+        }
+
+        .features{
+            margin-top:40px;
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.15);
+            padding:20px;
+            border-radius:10px;
+            width:220px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🔥 Forest Fire Prediction System</h1>
+
+    <p>
+        This machine learning application predicts the
+        <strong>Fire Weather Index (FWI)</strong>
+        using weather and environmental parameters such as
+        Temperature, Humidity, Wind Speed, Rainfall and Fire Codes.
+    </p>
+
+    <a href="{{ url_for('predict_datapoint') }}">
+        Start Prediction
+    </a>
+
+    <div class="features">
+
+        <div class="card">
+            <h3>🌡 Weather Data</h3>
+            <p>Uses temperature, humidity and rainfall information.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 ML Model</h3>
+            <p>Powered by Ridge Regression for prediction.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔥 Fire Risk</h3>
+            <p>Predicts the Fire Weather Index and danger level.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
